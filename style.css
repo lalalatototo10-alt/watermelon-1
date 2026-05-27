@@ -1,0 +1,207 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Pretendard', sans-serif;
+  overflow:hidden;
+  background:#000;
+}
+
+.hero{
+  position:relative;
+  width:100%;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* 배경 */
+
+.bg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:brightness(0.45);
+  transform:scale(1.05);
+}
+
+/* 오버레이 */
+
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.15),
+    rgba(0,0,0,0.55)
+  );
+}
+
+/* 콘텐츠 */
+
+.content{
+  position:relative;
+  z-index:5;
+  text-align:center;
+  color:white;
+  padding:20px;
+  animation:fadeUp 1.2s ease;
+}
+
+.sub{
+  letter-spacing:5px;
+  font-size:14px;
+  margin-bottom:20px;
+  opacity:0.85;
+}
+
+h1{
+  font-size:110px;
+  line-height:0.95;
+  font-weight:900;
+  margin-bottom:24px;
+  
+  animation:titleFloat 3.5s ease-in-out infinite;
+}
+
+h1 span{
+  display:inline-block;
+  color:#ff4d6d;
+  text-shadow:
+    0 0 20px rgba(255,77,109,0.5);
+
+  animation:juiceWave 1.8s ease-in-out infinite;
+}
+
+.desc{
+  font-size:22px;
+  line-height:1.7;
+  opacity:0.95;
+}
+
+/* 버튼 */
+
+button{
+  margin-top:42px;
+  border:none;
+  background:#ff4d6d;
+  color:white;
+  padding:18px 42px;
+  border-radius:999px;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.35s;
+  box-shadow:
+    0 10px 30px rgba(255,77,109,0.35);
+}
+
+button:hover{
+  transform:translateY(-4px) scale(1.03);
+}
+
+/* 수박 애니메이션 */
+
+.watermelon{
+  position:absolute;
+  font-size:62px;
+  opacity:0.9;
+  z-index:3;
+  animation:float linear infinite;
+}
+
+.wm1{
+  left:8%;
+  animation-duration:10s;
+  animation-delay:0s;
+}
+
+.wm2{
+  left:32%;
+  animation-duration:12s;
+  animation-delay:2s;
+}
+
+.wm3{
+  left:65%;
+  animation-duration:11s;
+  animation-delay:1s;
+}
+
+.wm4{
+  left:88%;
+  animation-duration:13s;
+  animation-delay:4s;
+}
+
+@keyframes float{
+
+  0%{
+    transform:
+      translateY(110vh)
+      rotate(0deg);
+  }
+
+  100%{
+    transform:
+      translateY(-130vh)
+      rotate(360deg);
+  }
+
+}
+
+@keyframes fadeUp{
+
+  from{
+    opacity:0;
+    transform:translateY(30px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+/* 모바일 */
+
+@media(max-width:768px){
+
+  h1{
+    font-size:62px;
+  }
+
+  .desc{
+    font-size:18px;
+  }
+
+  .watermelon{
+    font-size:46px;
+  }
+
+}
+
+@keyframes juiceWave{
+
+  0%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(-10px);
+  }
+
+  100%{
+    transform:translateY(0px);
+  }
+
+}
